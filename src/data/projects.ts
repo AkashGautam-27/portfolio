@@ -12,6 +12,7 @@ export interface ProjectItem {
   image: string;
   imageAlt: string;
   githubUrl: string;
+  liveUrl?: string;
   liveDemoMetrics: {
     label: string;
     value: string;
@@ -25,89 +26,68 @@ export interface ProjectItem {
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'raahi',
-    title: 'RAAHI — Ride Booking Platform',
-    subtitle: 'Multi-Role Real-Time Mobility Network',
+    title: 'RAAHI — Smart Mobility & Logistics Platform',
+    subtitle: 'On-Demand Rides, Commercial Fleet & Video KYC',
     category: 'Full-Stack',
     description:
-      'Full-stack ride booking application engineered with live GPS ride tracking, dynamic fare estimation, and dedicated User, Partner, and Admin dashboards.',
+      'Full-stack on-demand mobility platform engineered for passenger rides (bikes, autos, cabs) and commercial logistics (cargo loaders, trucks) with live GPS vehicle tracking, dual-OTP trip verification, and automated partner onboarding.',
     architectureSummary:
-      'Built on Next.js App Router and MongoDB with stateful Socket.IO rooms synchronizing rider pickup requests, driver telemetry coordinates, and admin fleet oversight in sub-100ms intervals.',
+      'Built on Next.js 16 (App Router), React 19, and Tailwind CSS v4 with MongoDB Atlas ($nearSphere geospatial indexing) and a dedicated Node.js/Socket.IO microservice. Integrates turn-by-turn OSRM routing, Razorpay online payments, Google Gemini AI in-ride chat reply suggestions, and live 1-on-1 ZegoCloud Video KYC for partner onboarding.',
     highlights: [
-      'Real-time bidirectional ride state machine (Requested, Accepted, En Route, Completed) via Socket.IO.',
-      'Interactive geospatial route mapping, distance calculation, and live driver pin interpolation using Leaflet.',
-      'Role-based access control separating Rider booking flows, Partner earnings/dispatch, and Admin fleet moderation.',
+      'Multi-tier vehicle network supporting daily commuter rides (bikes, autos, cars) and heavy freight logistics (mini trucks, loaders).',
+      'Geospatial driver matching via MongoDB $nearSphere paired with OSRM turn-by-turn routing, road geometry, and ETA calculation.',
+      'Real-time bidirectional WebSocket room telemetry streaming live driver GPS coordinates to passenger and admin views.',
+      'Dual-OTP verification workflow (Pickup OTP to start trip, Drop OTP to complete) with automated Razorpay & Cash checkout.',
+      'In-ride passenger-driver messaging powered by Google Gemini AI for contextual reply suggestions and unread badges.',
+      '4-step Partner Onboarding pipeline with Cloudinary document KYC and real-time ZegoCloud 1-on-1 Video KYC verification.',
     ],
-    techStack: ['Next.js', 'MongoDB', 'Socket.IO', 'Leaflet'],
-    image: '/src/assets/images/project_raahi_ride_1795344375714.jpg',
-    imageAlt: 'RAAHI real-time ride booking map and route tracking interface preview',
+    techStack: ['Next.js 16', 'TypeScript', 'MongoDB Atlas', 'Socket.IO', 'Leaflet / OSRM', 'Google Gemini AI', 'Razorpay', 'ZegoCloud'],
+    image: '/src/assets/images/raahi.jpg',
+    imageAlt: 'RAAHI real-time ride booking map, route tracking, and mobility dashboard interface preview',
     githubUrl: 'https://github.com/AkashGautam-27/Raahi',
+    liveUrl: 'https://ride-in-raahi.vercel.app/',
     liveDemoMetrics: [
-      { label: 'Dashboards', value: '3 Roles' },
-      { label: 'Sync Layer', value: 'Socket.IO' },
-      { label: 'Mapping', value: 'Leaflet Geo' },
+      { label: 'Fleet Options', value: 'Rides & Logistics' },
+      { label: 'Routing Engine', value: 'OSRM + Leaflet' },
+      { label: 'Verification', value: 'Dual OTP & Video KYC' },
     ],
     interactiveNodes: [
-      { step: '01. Rider Dispatch', detail: 'Pickup & drop-off geocoded; fare estimated via haversine distance.' },
-      { step: '02. Driver Broadcast', detail: 'Nearby active partners receive room-scoped ride request events.' },
-      { step: '03. Live Telemetry', detail: 'GPS coordinates stream continuously to rider map & admin monitor.' },
-    ],
-  },
-  {
-    id: 'igris-ai',
-    title: 'IgrisAI — Multi-Agent AI Chat Workspace',
-    subtitle: 'Stateful Agent Orchestration & RAG',
-    category: 'AI Systems',
-    description:
-      'Multi-agent AI workflow workspace coordinating specialized coding, general conversation, and live web search agents with streaming reasoning outputs.',
-    architectureSummary:
-      'Designed around a directed LangGraph state machine that classifies user intent, routes tasks to specialized worker nodes powered by Groq and Google Generative AI, and synthesizes verified responses.',
-    highlights: [
-      'Supervisor router graph orchestrating specialized Coding, General Chat, and Web Search agents.',
-      'Low-latency token streaming combining Groq inference speed with Google Generative AI reasoning depth.',
-      'Modular RAG retrieval pipeline for grounded context injection and source-backed citations.',
-    ],
-    techStack: ['LangChain', 'LangGraph', 'Groq', 'Google Generative AI'],
-    image: '/src/assets/images/project_igris_ai_1795344375073.jpg',
-    imageAlt: 'IgrisAI multi-agent workflow node graph and reasoning workspace preview',
-    githubUrl: 'https://github.com/akashgautam/igris-ai-workspace',
-    liveDemoMetrics: [
-      { label: 'Orchestrator', value: 'LangGraph' },
-      { label: 'Agents', value: '3 Specialized' },
-      { label: 'Inference', value: 'Groq + Gemini' },
-    ],
-    interactiveNodes: [
-      { step: '01. Intent Router', detail: 'Supervisor node classifies prompt into Code, Web Search, or General.' },
-      { step: '02. Tool Execution', detail: 'Worker agent invokes search retriever or syntax-aware code synthesizer.' },
-      { step: '03. Stream Output', detail: 'Synthesized markdown and structured citations stream to workspace.' },
+      { step: '01. Geospatial Discovery', detail: 'Pickup & drop mapped; MongoDB $nearSphere pairs nearest drivers with OSRM fare & ETA calculation.' },
+      { step: '02. Dual-OTP Ride Sync', detail: 'Pickup OTP initiates trip; driver GPS coordinates broadcast via Socket.IO room with live polylines.' },
+      { step: '03. Gemini AI & Video KYC', detail: 'In-ride chat with Gemini AI quick replies; ZegoCloud 1-on-1 video call verifies partner KYC.' },
     ],
   },
   {
     id: 'snapcart',
-    title: 'Snapcart — Grocery Delivery Platform',
-    subtitle: 'Hyperlocal Commerce & Live Fulfillment',
+    title: 'SnapCart — Hyperlocal Grocery & Delivery Platform',
+    subtitle: 'Hyperlocal Commerce, Live GPS & Order Dispatch',
     category: 'Full-Stack',
     description:
-      'End-to-end grocery ordering and delivery management platform featuring real-time order tracking, synchronized cart state, and admin and delivery partner consoles.',
+      'Full-stack real-time hyperlocal grocery delivery ecosystem connecting Customers, Store Administrators, and Delivery Partners with 10 km radius geospatial dispatch, live courier tracking, in-app chat, and secure email OTP handover.',
     architectureSummary:
-      'Combines Next.js SSR storefronts with predictable Redux Toolkit cart/session stores, MongoDB order persistence, and Socket.IO fulfillment notifications across customer and courier clients.',
+      'Powered by Next.js 16 (App Router), React 19, and Tailwind CSS v4, backed by MongoDB 2dsphere indexing and a standalone Socket.IO WebSocket microservice. Integrates persistent Redux Toolkit cart state, Leaflet interactive map checkout, Recharts sales analytics, Cloudinary media management, and Nodemailer email delivery verification.',
     highlights: [
-      'Real-time order lifecycle tracking from warehouse picking through doorstep delivery confirmation.',
-      'Optimistic cart management and inventory synchronization powered by Redux Toolkit.',
-      'Dedicated Admin catalog management and Delivery Partner route-assignment dashboards.',
+      'Hyperlocal 10 km proximity order dispatch leveraging MongoDB $near 2dsphere geospatial indexing for instant courier assignment.',
+      'Real-time courier GPS tracking via continuous GeoUpdater telemetry streaming over Socket.IO rooms to customer live maps.',
+      'Multi-role architecture with dedicated portals: User ordering & chat, Courier fulfillment, and Admin analytics & catalog.',
+      'Secure delivery closure powered by Nodemailer 4-digit email OTP verification required by the courier to confirm physical handover.',
+      'Store Admin dashboard with Recharts revenue visualizations, order pipeline controls, and Cloudinary-backed product management.',
+      'Persistent client shopping cart state and optimistic stock updates powered by Redux Toolkit.',
     ],
-    techStack: ['Next.js', 'MongoDB', 'Redux Toolkit', 'Socket.IO'],
-    image: '/src/assets/images/project_snapcart_delivery_1795344375796.jpg',
-    imageAlt: 'Snapcart grocery ordering and live delivery fulfillment dashboard preview',
+    techStack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'MongoDB (2dsphere)', 'Socket.IO', 'Redux Toolkit', 'Leaflet'],
+    image: '/src/assets/images/snapcart.jpg',
+    imageAlt: 'SnapCart grocery ordering, live delivery map tracking, and admin dashboard preview',
     githubUrl: 'https://github.com/AkashGautam-27/Snapcart',
+    liveUrl: 'https://snapcart-orcin.vercel.app/',
     liveDemoMetrics: [
-      { label: 'State Store', value: 'Redux Toolkit' },
-      { label: 'Live Updates', value: 'Socket.IO' },
-      { label: 'Database', value: 'MongoDB' },
+      { label: 'Dispatch Radius', value: '10 km Geospatial' },
+      { label: 'Sync & Comms', value: 'Socket.IO Rooms' },
+      { label: 'Verification', value: 'Nodemailer Email OTP' },
     ],
     interactiveNodes: [
-      { step: '01. Cart Checkout', detail: 'Redux store validates stock availability and commits order to MongoDB.' },
-      { step: '02. Hub Fulfillment', detail: 'Admin dashboard assigns available delivery partner to packed order.' },
-      { step: '03. Doorstep Tracking', detail: 'Customer receives instant Socket.IO milestone and ETA updates.' },
+      { step: '01. Leaflet Checkout', detail: 'Customer drops pin on map; Redux cart validates items and commits order to MongoDB.' },
+      { step: '02. 10km Proximity Dispatch', detail: 'Admin dispatches order; MongoDB $near 2dsphere indexes broadcast assignment to nearby couriers.' },
+      { step: '03. Live Telemetry & OTP', detail: 'Courier GPS streams live on map; customer receives 4-digit email OTP required for final delivery.' },
     ],
   },
 

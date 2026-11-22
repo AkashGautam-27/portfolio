@@ -77,7 +77,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   },
   {
     category: 'Consistency',
-    metric: '150+ Days',
+    metric: '100+ Days',
     title: 'Active Coding Streak',
     detail:
       'Maintained disciplined daily algorithmic practice and GitHub commit cadence across full-stack builds.',

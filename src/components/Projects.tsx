@@ -55,11 +55,10 @@ export function Projects() {
                     type="button"
                     onClick={() => setFilter(category)}
                     aria-pressed={isSelected}
-                    className={`rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
-                      isSelected
-                        ? 'bg-blue-600 text-white'
-                        : 'text-zinc-400 hover:bg-zinc-800/70 hover:text-zinc-100'
-                    }`}
+                    className={`rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${isSelected
+                      ? 'bg-blue-600 text-white'
+                      : 'text-zinc-400 hover:bg-zinc-800/70 hover:text-zinc-100'
+                      }`}
                   >
                     {category}
                   </button>
@@ -137,7 +136,19 @@ export function Projects() {
                     </div>
 
                     {/* Action Row */}
-                    <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-zinc-800/80 pt-5">
+                    <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-zinc-800/80 pt-5">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-blue-500"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Live Demo</span>
+                        </a>
+                      )}
+
                       <a
                         href={project.githubUrl}
                         target="_blank"
@@ -151,10 +162,13 @@ export function Projects() {
                       <button
                         type="button"
                         onClick={() => openProjectModal(project)}
-                        className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-blue-500"
+                        className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${project.liveUrl
+                          ? 'border border-zinc-800 bg-[#0D0D10] text-zinc-300 hover:border-zinc-700 hover:bg-zinc-800 hover:text-white'
+                          : 'bg-blue-600 text-white font-semibold hover:bg-blue-500'
+                          }`}
                       >
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Live Demo</span>
+                        <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Architecture</span>
                       </button>
                     </div>
                   </div>
@@ -246,11 +260,10 @@ export function Projects() {
                         key={node.step}
                         type="button"
                         onClick={() => setActiveNodeIndex(i)}
-                        className={`rounded-lg border p-3 text-left transition-colors ${
-                          active
-                            ? 'border-blue-500/70 bg-blue-600/10 text-zinc-100'
-                            : 'border-zinc-800 bg-[#09090B] text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
-                        }`}
+                        className={`rounded-lg border p-3 text-left transition-colors ${active
+                          ? 'border-blue-500/70 bg-blue-600/10 text-zinc-100'
+                          : 'border-zinc-800 bg-[#09090B] text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                          }`}
                       >
                         <p className="font-mono text-xs font-semibold text-blue-400">{node.step}</p>
                         <p className="mt-1.5 text-xs leading-relaxed text-zinc-300">
@@ -282,16 +295,28 @@ export function Projects() {
                 <p className="font-mono text-xs text-zinc-400">
                   Stack: {selectedProject.techStack.join(' · ')}
                 </p>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-500"
+                    className="inline-flex items-center gap-2 rounded-lg border border-zinc-700/90 bg-zinc-900/70 px-4 py-2 text-xs font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors hover:border-zinc-500 hover:bg-zinc-800"
                   >
                     <Github className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>View Repository</span>
                   </a>
+
+                  {selectedProject.liveUrl && (
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-blue-500"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Live Demo</span>
+                    </a>
+                  )}
                 </div>
               </div>
             </div>

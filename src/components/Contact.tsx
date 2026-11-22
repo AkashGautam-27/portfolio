@@ -172,7 +172,7 @@ export function Contact() {
           </Reveal>
 
           {/* Validated Contact Form */}
-          <Reveal delay={0.1} className="lg:col-span-7">
+          {/* <Reveal delay={0.1} className="lg:col-span-7">
             <form
               noValidate
               onSubmit={handleSubmit}
@@ -311,7 +311,7 @@ export function Contact() {
                 </button>
               </div>
             </form>
-          </Reveal>
+          </Reveal> */}
         </div>
       </div>
     </section>
