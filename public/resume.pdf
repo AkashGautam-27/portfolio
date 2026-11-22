@@ -1,0 +1,104 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2384 >>
+stream
+BT
+/F1 16 Tf
+50 760 Td
+(AKASH GAUTAM) Tj
+/F1 10.5 Tf
+0 -18 Td
+(Full Stack Developer | AI Systems & Real-Time Web Architecture) Tj
+/F1 9.5 Tf
+0 -15 Td
+(Email: pyarabaccha2031@gmail.com | GitHub: github.com/akashgautam | LinkedIn: linkedin.com/in/akashgautam) Tj
+0 -8 Td
+/F2 11 Tf
+0 -16 Td
+(SUMMARY) Tj
+/F1 9.5 Tf
+0 -13.5 Td
+(Full Stack Developer experienced in building scalable web applications, real-time Socket.IO) Tj
+0 -13.5 Td
+(platforms, and multi-agent AI workflows with LangChain, LangGraph, Next.js, Node.js, and Java.) Tj
+0 -8 Td
+/F2 11 Tf
+0 -16 Td
+(TECHNICAL SKILLS) Tj
+/F1 9.5 Tf
+0 -13.5 Td
+(Frontend: HTML, CSS, JavaScript, TypeScript, React.js, Next.js, Astro, Tailwind CSS) Tj
+0 -13.5 Td
+(Backend: Node.js, Express.js, Java, Spring Boot, REST APIs, Socket.IO) Tj
+0 -13.5 Td
+(Database: MongoDB, MySQL, Redis) Tj
+0 -13.5 Td
+(AI & Orchestration: LangChain, LangGraph, LLM APIs, RAG, Groq, Google Generative AI) Tj
+0 -13.5 Td
+(Tools: Git, GitHub, Docker, Postman, VS Code) Tj
+0 -8 Td
+/F2 11 Tf
+0 -16 Td
+(FEATURED PROJECTS) Tj
+/F1 9.5 Tf
+0 -13.5 Td
+(1. RAAHI - Ride Booking Platform \(Next.js, MongoDB, Socket.IO, Leaflet\)) Tj
+0 -13.5 Td
+(   - Engineered a multi-role ride booking platform with User, Partner, and Admin dashboards.) Tj
+0 -13.5 Td
+(   - Implemented real-time GPS route tracking, fare calculation, and live ride matching.) Tj
+0 -13.5 Td
+(2. IgrisAI - Multi-Agent AI Chat Workspace \(LangChain, LangGraph, Groq, Google Generative AI\)) Tj
+0 -13.5 Td
+(   - Built an intelligent multi-agent orchestration workspace routing coding, chat, and web search tasks.) Tj
+0 -13.5 Td
+(   - Integrated streaming responses, structured tool execution, and RAG retrieval pipelines.) Tj
+0 -13.5 Td
+(3. Snapcart - Grocery Delivery Platform \(Next.js, MongoDB, Redux Toolkit, Socket.IO\)) Tj
+0 -13.5 Td
+(   - Developed end-to-end grocery ordering with live delivery tracking and admin inventory controls.) Tj
+0 -13.5 Td
+(4. Expense Tracker \(React, Node.js, MongoDB\)) Tj
+0 -13.5 Td
+(   - Created an interactive personal finance platform with category analytics and budget tracking.) Tj
+0 -8 Td
+/F2 11 Tf
+0 -16 Td
+(ACHIEVEMENTS & EDUCATION) Tj
+/F1 9.5 Tf
+0 -13.5 Td
+(- 450+ Data Structures & Algorithms problems solved \(LeetCode\) with a 150+ day coding streak.) Tj
+0 -13.5 Td
+(- B.Tech in Computer Science & Engineering - Focused on Distributed Systems & AI Engineering.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002687 00000 n 
+0000002757 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2832
+%%EOF
