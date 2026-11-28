@@ -90,5 +90,37 @@ export const PROJECTS: ProjectItem[] = [
       { step: '03. Live Telemetry & OTP', detail: 'Courier GPS streams live on map; customer receives 4-digit email OTP required for final delivery.' },
     ],
   },
+  {
+    id: 'smart-spend',
+    title: 'SmartSpend — AI Personal Finance & Wealth Platform',
+    subtitle: 'Gemini OCR Scanner, Voice NLP & Financial Coaching',
+    category: 'AI Systems',
+    description:
+      'Full-stack AI-driven personal finance platform featuring receipt OCR scanning via Gemini 3.5 Flash, natural language voice-assistant transaction entry, interactive Recharts cash flow analytics, and automated financial advisory.',
+    architectureSummary:
+      'Engineered with a React/Vite/TypeScript client and a robust Node.js/Express MVC backend connected to MongoDB. Implements Gemini 3.5 Flash for multimodal receipt extraction and voice command parsing, JWT auth with HttpOnly refresh cookies, automated Nodemailer OTP verification, and PDF/Excel report export.',
+    highlights: [
+      'Multimodal Gemini 3.5 Flash receipt OCR scanner extracting vendor, date, line items, and categories from uploaded photos.',
+      'Natural language voice assistant parsing spoken input (e.g., "spent $25 on groceries") into structured ledger entries.',
+      'Contextual AI Wealth Coach providing real-time financial advice based on user spending habits, savings, and monthly budgets.',
+      'Interactive financial intelligence with Recharts cash flow analytics, category breakdowns, and PDF/Excel export utilities.',
+      'Enterprise authentication with access tokens and HttpOnly secure cookie refresh rotation paired with 6-digit email OTP.',
+    ],
+    techStack: ['React', 'TypeScript', 'Node.js / Express', 'MongoDB', 'Gemini 3.5 Flash', 'Tailwind CSS', 'Recharts', 'Nodemailer'],
+    image: '/smart-spend.png',
+    imageAlt: 'SmartSpend AI personal finance tracker, receipt scanner, and dashboard preview',
+    githubUrl: 'https://github.com/AkashGautam-27/Smart-Spend',
+    liveUrl: 'https://smart-spend-way.vercel.app/',
+    liveDemoMetrics: [
+      { label: 'AI Engine', value: 'Gemini 3.5 Flash' },
+      { label: 'Input Channels', value: 'Voice + OCR + Web' },
+      { label: 'Data Export', value: 'PDF & Excel' },
+    ],
+    interactiveNodes: [
+      { step: '01. Multimodal Ingestion', detail: 'Receipt photo uploaded or voice prompt captured; Gemini 3.5 Flash extracts vendor, amount, & category.' },
+      { step: '02. Ledger & Budget Sync', detail: 'Transaction commits to MongoDB; category budget thresholds update with dynamic alert status.' },
+      { step: '03. AI Wealth Advisory', detail: 'Contextual AI Coach analyzes cash flow trends to deliver personalized financial optimization tips.' },
+    ],
+  },
 
 ];
