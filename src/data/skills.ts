@@ -1,73 +1,228 @@
-export type SkillCategoryId = 'Frontend' | 'Backend' | 'Database' | 'Tools' | 'AI';
+export type SkillCategory =
+  | 'All Tech'
+  | 'Frontend'
+  | 'Backend & DB'
+  | 'AI & Agents'
+  | 'DevOps & Langs';
 
-export interface SkillGroup {
-  id: SkillCategoryId;
-  title: string;
-  summary: string;
-  skills: {
-    name: string;
-    focus: string;
-  }[];
+export interface TechBubble {
+  id: string;
+  name: string;
+  level: string;
+  categories: Exclude<SkillCategory, 'All Tech'>[];
+  color: string;
+  borderClass: string;
+  glowClass: string;
+  iconId: string;
 }
 
-export const SKILL_GROUPS: SkillGroup[] = [
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  'All Tech',
+  'Frontend',
+  'Backend & DB',
+  'AI & Agents',
+  'DevOps & Langs',
+];
+
+export const TECH_BUBBLES: TechBubble[] = [
   {
-    id: 'Frontend',
-    title: 'Frontend Architecture',
-    summary: 'Accessible, responsive, and high-performance user interfaces.',
-    skills: [
-      { name: 'HTML', focus: 'Semantic markup & accessibility' },
-      { name: 'CSS', focus: 'Modern grid, flexbox & motion' },
-      { name: 'JavaScript', focus: 'ES2024+, async patterns & DOM' },
-      { name: 'TypeScript', focus: 'Strict typing & domain modeling' },
-      { name: 'React.js', focus: 'Hooks, state & modular UI' },
-      { name: 'Next.js', focus: 'App Router, SSR & API routes' },
-      { name: 'Tailwind CSS', focus: 'Design systems & responsive utility' },
-    ],
+    id: 'react',
+    name: 'React.js',
+    level: 'Advanced',
+    categories: ['Frontend'],
+    color: '#00D8FF',
+    borderClass: 'border-cyan-500/35 hover:border-cyan-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(0,216,255,0.3)]',
+    iconId: 'react',
   },
   {
-    id: 'Backend',
-    title: 'Backend & Systems',
-    summary: 'Scalable APIs, real-time messaging, and clean service layers.',
-    skills: [
-      { name: 'Node.js', focus: 'Event-driven server runtime' },
-      { name: 'Express.js', focus: 'Middleware, auth & routing' },
-      { name: 'Java', focus: 'OOP, concurrency & DSA' },
-      { name: 'Spring Boot', focus: 'Enterprise REST microservices' },
-      { name: 'REST APIs', focus: 'Contract design, validation & JWT' },
-    ],
+    id: 'nextjs',
+    name: 'Next.js',
+    level: 'Proficient',
+    categories: ['Frontend'],
+    color: '#FFFFFF',
+    borderClass: 'border-zinc-700/60 hover:border-zinc-300',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(255,255,255,0.2)]',
+    iconId: 'nextjs',
   },
   {
-    id: 'Database',
-    title: 'Data & Caching',
-    summary: 'Reliable persistence, indexing, and low-latency caching layers.',
-    skills: [
-      { name: 'MongoDB', focus: 'Document schemas & aggregations' },
-      { name: 'MySQL', focus: 'Relational modeling & SQL joins' },
-      { name: 'Redis', focus: 'In-memory caching & pub/sub' },
-    ],
+    id: 'typescript',
+    name: 'TypeScript',
+    level: 'Proficient',
+    categories: ['Frontend', 'DevOps & Langs'],
+    color: '#3178C6',
+    borderClass: 'border-blue-500/40 hover:border-blue-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(49,120,198,0.35)]',
+    iconId: 'typescript',
   },
   {
-    id: 'AI',
-    title: 'AI & Agent Workflows',
-    summary: 'Multi-agent orchestration, grounded retrieval, and LLM integration.',
-    skills: [
-      { name: 'LangChain', focus: 'Chains, tools & structured output' },
-      { name: 'LangGraph', focus: 'Stateful multi-agent graphs' },
-      { name: 'LLM APIs', focus: 'Gemini, Groq & streaming inference' },
-      { name: 'RAG', focus: 'Vector retrieval & grounded QA' },
-    ],
+    id: 'javascript',
+    name: 'JavaScript',
+    level: 'Advanced',
+    categories: ['Frontend', 'DevOps & Langs'],
+    color: '#F7DF1E',
+    borderClass: 'border-amber-400/40 hover:border-amber-300',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(247,223,30,0.3)]',
+    iconId: 'javascript',
   },
   {
-    id: 'Tools',
-    title: 'Developer Tooling',
-    summary: 'Version control, containerization, and API verification.',
-    skills: [
-      { name: 'Git', focus: 'Branching, rebasing & history' },
-      { name: 'GitHub', focus: 'CI workflows & code reviews' },
-      { name: 'Docker', focus: 'Containerized local & prod builds' },
-      { name: 'Postman', focus: 'Endpoint testing & collections' },
-      { name: 'VS Code', focus: 'Debugging & TypeScript tooling' },
-    ],
+    id: 'nodejs',
+    name: 'Node.js',
+    level: 'Advanced',
+    categories: ['Backend & DB'],
+    color: '#339933',
+    borderClass: 'border-emerald-500/40 hover:border-emerald-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(51,153,51,0.3)]',
+    iconId: 'nodejs',
+  },
+  {
+    id: 'express',
+    name: 'Express.js',
+    level: 'Advanced',
+    categories: ['Backend & DB'],
+    color: '#E4E4E7',
+    borderClass: 'border-zinc-700/60 hover:border-zinc-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(228,228,231,0.2)]',
+    iconId: 'express',
+  },
+  {
+    id: 'mongodb',
+    name: 'MongoDB',
+    level: 'Advanced',
+    categories: ['Backend & DB'],
+    color: '#47A248',
+    borderClass: 'border-green-500/40 hover:border-green-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(71,162,72,0.3)]',
+    iconId: 'mongodb',
+  },
+  {
+    id: 'redis',
+    name: 'Redis',
+    level: 'Proficient',
+    categories: ['Backend & DB'],
+    color: '#DC382D',
+    borderClass: 'border-red-500/40 hover:border-red-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(220,56,45,0.3)]',
+    iconId: 'redis',
+  },
+  {
+    id: 'langchain',
+    name: 'LangChain',
+    level: 'Advanced',
+    categories: ['AI & Agents'],
+    color: '#A855F7',
+    borderClass: 'border-purple-500/40 hover:border-purple-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(168,85,247,0.3)]',
+    iconId: 'langchain',
+  },
+  {
+    id: 'langgraph',
+    name: 'LangGraph',
+    level: 'Advanced',
+    categories: ['AI & Agents'],
+    color: '#818CF8',
+    borderClass: 'border-indigo-500/40 hover:border-indigo-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(129,140,248,0.3)]',
+    iconId: 'langgraph',
+  },
+  {
+    id: 'multi-agent',
+    name: 'Multi-Agent AI',
+    level: 'Specialist',
+    categories: ['AI & Agents'],
+    color: '#38BDF8',
+    borderClass: 'border-sky-500/40 hover:border-sky-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(56,189,248,0.3)]',
+    iconId: 'multi-agent',
+  },
+  {
+    id: 'docker',
+    name: 'Docker',
+    level: 'Proficient',
+    categories: ['DevOps & Langs'],
+    color: '#2496ED',
+    borderClass: 'border-blue-500/40 hover:border-blue-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(36,150,237,0.3)]',
+    iconId: 'docker',
+  },
+  {
+    id: 'aws-s3',
+    name: 'AWS S3',
+    level: 'Proficient',
+    categories: ['DevOps & Langs'],
+    color: '#FF9900',
+    borderClass: 'border-amber-500/40 hover:border-amber-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(255,153,0,0.3)]',
+    iconId: 'aws-s3',
+  },
+  {
+    id: 'java',
+    name: 'Java',
+    level: 'Strong Foundation',
+    categories: ['DevOps & Langs'],
+    color: '#F89820',
+    borderClass: 'border-orange-500/40 hover:border-orange-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(248,152,32,0.3)]',
+    iconId: 'java',
+  },
+  {
+    id: 'cpp',
+    name: 'C++',
+    level: 'DSA & Systems',
+    categories: ['DevOps & Langs'],
+    color: '#00599C',
+    borderClass: 'border-blue-600/40 hover:border-blue-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(0,89,156,0.35)]',
+    iconId: 'cpp',
+  },
+  {
+    id: 'tailwind',
+    name: 'Tailwind CSS',
+    level: 'Advanced',
+    categories: ['Frontend'],
+    color: '#38BDF8',
+    borderClass: 'border-cyan-500/40 hover:border-cyan-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(56,189,248,0.3)]',
+    iconId: 'tailwind',
+  },
+  {
+    id: 'redux',
+    name: 'Redux Toolkit',
+    level: 'Proficient',
+    categories: ['Frontend'],
+    color: '#764ABC',
+    borderClass: 'border-purple-500/40 hover:border-purple-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(118,74,188,0.35)]',
+    iconId: 'redux',
+  },
+  {
+    id: 'git-github',
+    name: 'Git & GitHub',
+    level: 'Advanced',
+    categories: ['DevOps & Langs'],
+    color: '#F05032',
+    borderClass: 'border-orange-600/40 hover:border-orange-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(240,80,50,0.3)]',
+    iconId: 'git-github',
+  },
+  {
+    id: 'rest-jwt',
+    name: 'REST APIs & JWT',
+    level: 'Advanced',
+    categories: ['Backend & DB'],
+    color: '#14B8A6',
+    borderClass: 'border-teal-500/40 hover:border-teal-400',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(20,184,166,0.3)]',
+    iconId: 'rest-jwt',
+  },
+  {
+    id: 'vercel-render',
+    name: 'Vercel / Render',
+    level: 'Deployment',
+    categories: ['DevOps & Langs'],
+    color: '#F4F4F5',
+    borderClass: 'border-zinc-700/60 hover:border-zinc-300',
+    glowClass: 'hover:shadow-[0_0_22px_rgba(244,244,245,0.2)]',
+    iconId: 'vercel-render',
   },
 ];
